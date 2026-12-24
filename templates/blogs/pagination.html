@@ -1,0 +1,12 @@
+
+{% if page_obj.has_previous %}
+<a href="?page=1" class=" btn btn-danger outline">First</a>
+<a href="?page={{page_obj.previous_page_number}}" class="btn btn-danger ">Previous</a>
+{% endif %}
+<a href="?page={{page_obj.number}}" class="btn btn-success outline">{{page_obj.number}}</a>
+{% if page_obj.has_next %}
+<a href="?page={{page_obj.next_page_number}}" class="btn btn-danger outline">Next</a>
+<a href="?page=last" class="btn btn-danger">Last</a>
+{%  endif %}
+
+

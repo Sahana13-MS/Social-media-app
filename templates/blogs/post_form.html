@@ -1,0 +1,27 @@
+{% extends 'blogs/base.html' %}
+{% load crispy_forms_filters %}
+{% block title %}
+post-create
+{% endblock %}
+{% block body %}
+{% if form %}
+  <div class="row">
+      <div class="col-md-6">
+          <div section="post-section">
+       <form method="POST" >
+           {% csrf_token %}
+           {{form|crispy}}
+
+           <div>
+               <input type="submit" value="add-post" class="form-control bg-dark text-white">
+           </div>
+       </form>
+   </div>
+      </div>
+      <div class="col-md-6">
+          ....
+      </div>
+  </div>
+
+{% endif %}
+{% endblock %}

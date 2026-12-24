@@ -1,0 +1,54 @@
+{% extends 'blogs/base.html' %}
+{% block title %}
+User-post-page
+{% endblock %}
+{% block body %}
+<div class = "row">
+    <div class="col-md-8">
+        {% if user_list %}
+        {% for post in user_list %}
+        <div class="post-section">
+            <div class="metadata">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="{{ post.author.profile.image.url}}" class="img-fluid rounded-circle " width="150" height="150">
+
+                    </div>
+                    <div class="col-md-6">
+                        <a href="#" style="font-size: 30px; font-family:'Calibri Light'; color:rebeccapurple ">{{post.author}}</a>
+                        <b>{{ post.date_posted}}</b>
+                    </div>
+                </div>
+
+
+            </div>
+            <hr>
+            <h1 class="post-title"><a href="{% url 'detail-page' post.id %}">{{post.title}}</a> </h1>
+            <p class="post-content">{{post.content}}</p>
+        </div>
+
+
+        {% endfor %}
+        {% include 'blogs/pagination.html' %}
+        {% elif user_not_found %}
+        <div class="alert alert-warning">
+            <h3>User Not found</h3>
+
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            <h3>there is no post created for this user</h3>
+            <a href="#"> add post</a>
+        </div>
+
+        {% endif %}
+    </div>
+    <div class = "col-md-4">
+        <a href="#">login</a>
+    </div>
+
+</div>
+<!--<footer style="background-color: black; color: white; text-align: center; width:100%;  padding:10px; position:fixed; bottom:0; left:0;">-->
+<!--    All rights reserved <a href="https://www.ashokit.in/" style="color:white">@AshokaIT</a>-->
+<!--</footer>-->
+{% endblock %}

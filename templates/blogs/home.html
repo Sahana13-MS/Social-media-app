@@ -1,0 +1,50 @@
+{% extends 'blogs/base.html' %}
+{% block title %}
+Home-page
+{% endblock %}
+{% block body %}
+<div class = "row">
+    <div class="col-md-8">
+        {% if post_list %}
+        {% for post in post_list %}
+        <div class="post-section">
+            <div class="metadata">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="{{ post.author.profile.image.url}}" class="img-fluid rounded-circle " width="150" height="150">
+
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{% url 'user-post-list' post.author.username %}" style="font-size: 30px; font-family:'Calibri Light'; color:rebeccapurple ">{{post.author}}</a>
+                        <b>{{ post.date_posted}}</b>
+                    </div>
+                </div>
+
+
+            </div>
+            <hr>
+            <h1 class="post-title"><a href="{% url 'detail-page' post.id %}">{{post.title}}</a> </h1>
+            <p class="post-content">{{post.content}}</p>
+        </div>
+
+
+        {% endfor %}
+        {% include 'blogs/pagination.html' %}
+        {% else %}
+        <h1>post are not available</h1>
+        {% endif %}
+    </div>
+    <div class = "col-md-4">
+        <ul class="list-group">
+            <a href="{% url 'today-post' %}" class="list-group-item list-group-item-danger">Today-post</a>
+           <a href="{% url 'latest-post' %}" class="list-group-item list-group-item-warning">Latest-post</a>
+           <a href="#" class="list-group-item list-group-item-success">Python questions</a>
+           <a href="#" class="list-group-item list-group-item-danger">django questions</a>
+</ul>
+    </div>
+
+</div>
+<footer style="background-color: black; color: white; text-align: center; width:100%;  padding:10px; position:fixed; bottom:0; left:0;">
+    All rights reserved <a href="https://www.ashokit.in/" style="color:white">@AshokaIT</a>
+</footer>
+{% endblock %}

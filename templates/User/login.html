@@ -1,0 +1,20 @@
+{% extends 'blogs/base.html' %}
+{% load crispy_forms_filters %}
+{% block title %}
+LOGIN-PAGE
+{% endblock %}
+{% block body %}
+  {% if form %}
+   <form method = "POST" id="login-form" class="form-control">
+     {% csrf_token %}
+      {{form | crispy}}
+       <div>
+           <input type = "submit" value="login" class="form-control">
+       </div>
+       <p class="register-text">
+           Do you have an account ?
+           <a href="{% url 'register-page' %}" >register</a>
+       </p>
+    </form>
+  {% endif %}
+{% endblock %}

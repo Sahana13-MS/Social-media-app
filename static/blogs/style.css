@@ -1,0 +1,40 @@
+body{
+    background-color:grey;
+    margin-top : 100px;
+    margin-block: 100px;
+}
+.post-section {
+    background-color: azure;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid #e6e6e6;
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08);
+     border-radius: 16px;
+
+
+}
+.metadata{
+    font-size: 20px;
+    font-family: "Californian FB";
+
+
+}
+.post-title {
+    font-family:Cantarell;
+    color: black;
+    text-decoration: none;
+}
+
+a {
+    color: black;
+    text-decoration: none;
+
+}
+.about{
+    box-shadow: 0px 4px 15px
+    rgba(0,0,0,0.15);
+    padding: 30px;
+    border-radius: 10px;
+    background-color: white;
+}
